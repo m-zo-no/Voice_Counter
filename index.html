@@ -9,7 +9,7 @@
 </head>
 <body>
   <main class="app">
-    <section id="home" class="screen home" aria-labelledby="title">
+    <section id="home" class="screen centered" aria-labelledby="title">
       <p class="eyebrow">こえでチャレンジ</p>
       <h1 id="title">いい感じ！<br>言葉カウンター</h1>
 
@@ -39,7 +39,17 @@
               stroke="#7954d8" stroke-width="5" stroke-linecap="round"/>
       </svg>
 
-      <p>いつもの声で、相手に届くように伝えてみよう！</p>
+      <p>はっきり、ちょうどいい速さで、語尾まで届けよう！</p>
+
+      <label class="recognition-option">
+        <input id="use-recognition" type="checkbox" checked>
+        日本語の音声認識を使う
+      </label>
+      <p class="note">
+        音声認識は、端末やブラウザーによって外部サービスで処理される場合があります。
+        オフにすると、音声を文字にせず、端末内の音の分析だけで進みます。
+      </p>
+
       <button id="start" type="button">スタート</button>
     </section>
 
@@ -47,33 +57,30 @@
       <p id="progress" class="eyebrow">全６問</p>
       <div class="game-grid">
         <article class="card prompt-card">
-          <p class="label">お題</p>
-          <h2 id="prompt" tabindex="-1">明るく元気な声で伝えよう！</h2>
+          <p class="eyebrow">お題</p>
+          <h2 id="prompt" tabindex="-1"></h2>
         </article>
-
         <article class="card meter-card">
-          <p class="label">声のメーター</p>
+          <p id="meter-label" class="eyebrow">声のメーター（途中の目安）</p>
           <progress id="meter" max="100" value="0"
-                    aria-label="リアルタイムの声のスコア"></progress>
-          <p id="live-score" class="live-score" aria-hidden="true">0%</p>
-          <p id="status" role="status" aria-atomic="true"></p>
-          <p id="grade" class="grade" role="status" aria-atomic="true"></p>
-          <button id="finish" class="secondary" type="button" hidden>
-            読み終わった
-          </button>
+                    aria-labelledby="meter-label"></progress>
+          <p id="live" class="live" aria-hidden="true">0%</p>
+          <p id="status" role="status"></p>
+          <p id="grade" class="grade" role="status"></p>
+          <p id="mode" class="note"></p>
         </article>
       </div>
     </section>
 
-    <section id="results" class="screen results" aria-labelledby="results-title" hidden>
+    <section id="results" class="screen centered" aria-labelledby="results-title" hidden>
       <p class="eyebrow">６問クリア！</p>
       <h2 id="results-title" tabindex="-1">チャレンジ結果</h2>
       <p id="total" class="total"></p>
-      <ol id="score-list" class="score-list"></ol>
+      <ol id="score-list"></ol>
       <button id="retry" type="button">もう一度チャレンジ</button>
     </section>
 
-    <p id="error" class="error" role="alert" hidden></p>
+    <p id="error" role="alert" hidden></p>
   </main>
 
   <div id="confetti" aria-hidden="true"></div>
