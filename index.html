@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>いい感じ！言葉カウンター</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <section id="home" class="screen home" aria-labelledby="title">
+      <p class="eyebrow">こえでチャレンジ</p>
+      <h1 id="title">いい感じ！<br>言葉カウンター</h1>
+
+      <svg class="drawing" viewBox="0 0 310 220" role="img"
+           aria-labelledby="drawing-title">
+        <title id="drawing-title">笑顔で話す人の手描き風イラスト</title>
+        <g stroke="#29234e" stroke-width="5" stroke-linecap="round"
+           stroke-linejoin="round">
+          <path d="M47 203 Q56 151 112 157 Q173 149 190 203Z" fill="#92dfcb"/>
+          <path d="M56 99 C51 48 76 31 115 35 C160 34 180 70 171 116
+                   C165 151 144 170 113 166 C79 169 58 143 56 99Z"
+                fill="#ffdcab"/>
+          <path d="M55 98 Q42 50 78 32 Q106 17 138 32 Q168 36 173 79
+                   Q150 82 130 55 Q109 80 55 98Z" fill="#694a64"/>
+          <path d="M76 105 Q86 92 96 105 M127 103 Q138 90 147 103" fill="none"/>
+          <path d="M96 122 Q114 131 134 120 Q127 146 113 145 Q102 145 96 122Z"
+                fill="#f58ca1"/>
+          <path d="M190 31 Q276 12 289 59 Q298 106 224 101 L188 121 L197 94
+                   Q173 84 177 62 Q175 44 190 31Z" fill="#fff1a0"/>
+          <path d="M204 62 Q217 50 229 61 T252 61 T272 60" fill="none"/>
+        </g>
+        <g fill="#ed889b">
+          <ellipse cx="77" cy="118" rx="10" ry="5"/>
+          <ellipse cx="151" cy="116" rx="10" ry="5"/>
+        </g>
+        <path d="M24 69 l12 7 M30 43 l11 13 M219 142 l10 12 M245 132 l5 14"
+              stroke="#7954d8" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+
+      <p>いつもの声で、相手に届くように伝えてみよう！</p>
+      <button id="start" type="button">スタート</button>
+    </section>
+
+    <section id="game" class="screen" aria-label="チャレンジ" hidden>
+      <p id="progress" class="eyebrow">全６問</p>
+      <div class="game-grid">
+        <article class="card prompt-card">
+          <p class="label">お題</p>
+          <h2 id="prompt" tabindex="-1">明るく元気な声で伝えよう！</h2>
+        </article>
+
+        <article class="card meter-card">
+          <p class="label">声のメーター</p>
+          <progress id="meter" max="100" value="0"
+                    aria-label="リアルタイムの声のスコア"></progress>
+          <p id="live-score" class="live-score" aria-hidden="true">0%</p>
+          <p id="status" role="status" aria-atomic="true"></p>
+          <p id="grade" class="grade" role="status" aria-atomic="true"></p>
+          <button id="finish" class="secondary" type="button" hidden>
+            読み終わった
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section id="results" class="screen results" aria-labelledby="results-title" hidden>
+      <p class="eyebrow">６問クリア！</p>
+      <h2 id="results-title" tabindex="-1">チャレンジ結果</h2>
+      <p id="total" class="total"></p>
+      <ol id="score-list" class="score-list"></ol>
+      <button id="retry" type="button">もう一度チャレンジ</button>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+  </main>
+
+  <div id="confetti" aria-hidden="true"></div>
+</body>
+</html>
