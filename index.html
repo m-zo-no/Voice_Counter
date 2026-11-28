@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>いい感じ！言葉カウンター</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="./style.css?v=3">
+  <script src="./app.js?v=3" defer></script>
 </head>
 <body>
   <main class="app">
@@ -18,13 +18,15 @@
         <title id="drawing-title">笑顔で話す人の手描き風イラスト</title>
         <g stroke="#29234e" stroke-width="5" stroke-linecap="round"
            stroke-linejoin="round">
-          <path d="M47 203 Q56 151 112 157 Q173 149 190 203Z" fill="#92dfcb"/>
+          <path d="M47 203 Q56 151 112 157 Q173 149 190 203Z"
+                fill="#92dfcb"/>
           <path d="M56 99 C51 48 76 31 115 35 C160 34 180 70 171 116
                    C165 151 144 170 113 166 C79 169 58 143 56 99Z"
                 fill="#ffdcab"/>
           <path d="M55 98 Q42 50 78 32 Q106 17 138 32 Q168 36 173 79
                    Q150 82 130 55 Q109 80 55 98Z" fill="#694a64"/>
-          <path d="M76 105 Q86 92 96 105 M127 103 Q138 90 147 103" fill="none"/>
+          <path d="M76 105 Q86 92 96 105 M127 103 Q138 90 147 103"
+                fill="none"/>
           <path d="M96 122 Q114 131 134 120 Q127 146 113 145 Q102 145 96 122Z"
                 fill="#f58ca1"/>
           <path d="M190 31 Q276 12 289 59 Q298 106 224 101 L188 121 L197 94
@@ -36,32 +38,28 @@
           <ellipse cx="151" cy="116" rx="10" ry="5"/>
         </g>
         <path d="M24 69 l12 7 M30 43 l11 13 M219 142 l10 12 M245 132 l5 14"
-              stroke="#7954d8" stroke-width="5" stroke-linecap="round"/>
+              fill="none" stroke="#7954d8" stroke-width="5"
+              stroke-linecap="round"/>
       </svg>
 
-      <p>はっきり、ちょうどいい速さで、語尾まで届けよう！</p>
-
-      <label class="recognition-option">
-        <input id="use-recognition" type="checkbox" checked>
-        日本語の音声認識を使う
-      </label>
+      <p>場面に合わせて、相手に届くように伝えてみよう！</p>
       <p class="note">
-        音声認識は、端末やブラウザーによって外部サービスで処理される場合があります。
-        オフにすると、音声を文字にせず、端末内の音の分析だけで進みます。
+        マイクの音は端末内で分析します。録音の保存や送信はしません。
       </p>
-
       <button id="start" type="button">スタート</button>
     </section>
 
     <section id="game" class="screen" aria-label="チャレンジ" hidden>
       <p id="progress" class="eyebrow">全６問</p>
+
       <div class="game-grid">
         <article class="card prompt-card">
           <p class="eyebrow">お題</p>
           <h2 id="prompt" tabindex="-1"></h2>
         </article>
+
         <article class="card meter-card">
-          <p id="meter-label" class="eyebrow">声のメーター（途中の目安）</p>
+          <p id="meter-label" class="eyebrow">マイク入力の目安（点数ではありません）</p>
           <progress id="meter" max="100" value="0"
                     aria-labelledby="meter-label"></progress>
           <p id="live" class="live" aria-hidden="true">0%</p>
@@ -70,17 +68,27 @@
           <p id="mode" class="note"></p>
         </article>
       </div>
+
+      <div class="stage-banner" aria-live="polite" aria-atomic="true">
+        <p id="stage-title" class="stage-title"></p>
+        <p id="stage-hint" class="stage-hint"></p>
+      </div>
     </section>
 
-    <section id="results" class="screen centered" aria-labelledby="results-title" hidden>
+    <section id="results" class="screen centered"
+             aria-labelledby="results-title" hidden>
       <p class="eyebrow">６問クリア！</p>
       <h2 id="results-title" tabindex="-1">チャレンジ結果</h2>
       <p id="total" class="total"></p>
+      <p class="note">
+        点数は音から測った練習用の目安です。
+        場面に合った伝え方や言葉の聞き取りやすさは、聞き手と確認しましょう。
+      </p>
       <ol id="score-list"></ol>
       <button id="retry" type="button">もう一度チャレンジ</button>
     </section>
 
-    <p id="error" role="alert" hidden></p>
+    <p id="error" class="error" role="alert" hidden></p>
   </main>
 
   <div id="confetti" aria-hidden="true"></div>
