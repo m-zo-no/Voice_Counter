@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>いい感じ！言葉カウンター</title>
-  <link rel="stylesheet" href="./style.css?v=4">
-  <script src="./app.js?v=4" defer></script>
+  <link rel="stylesheet" href="./style.css?v=5">
+  <script src="./app.js?v=5" defer></script>
 </head>
 <body>
   <main class="app">
@@ -13,71 +13,58 @@
       <p class="eyebrow">こえでチャレンジ</p>
       <h1 id="title">いい感じ！<br>言葉カウンター</h1>
 
-      <svg class="drawing" viewBox="0 0 310 220" role="img"
-           aria-labelledby="drawing-title">
-        <title id="drawing-title">笑顔で話す人の手描き風イラスト</title>
-        <g stroke="#29234e" stroke-width="5"
-           stroke-linecap="round" stroke-linejoin="round">
-          <path d="M47 203 Q56 151 112 157 Q173 149 190 203Z" fill="#92dfcb"/>
-          <path d="M56 99 C51 48 76 31 115 35 C160 34 180 70 171 116
-                   C165 151 144 170 113 166 C79 169 58 143 56 99Z"
-                fill="#ffdcab"/>
-          <path d="M55 98 Q42 50 78 32 Q106 17 138 32 Q168 36 173 79
-                   Q150 82 130 55 Q109 80 55 98Z" fill="#694a64"/>
-          <path d="M76 105 Q86 92 96 105 M127 103 Q138 90 147 103" fill="none"/>
-          <path d="M96 122 Q114 131 134 120 Q127 146 113 145 Q102 145 96 122Z"
-                fill="#f58ca1"/>
-          <path d="M190 31 Q276 12 289 59 Q298 106 224 101 L188 121 L197 94
-                   Q173 84 177 62 Q175 44 190 31Z" fill="#fff1a0"/>
-          <path d="M204 62 Q217 50 229 61 T252 61 T272 60" fill="none"/>
-          <path d="M24 69 l12 7 M30 43 l11 13 M219 142 l10 12 M245 132 l5 14"
-                fill="none" stroke="#7954d8"/>
-        </g>
-        <g fill="#ed889b">
-          <ellipse cx="77" cy="118" rx="10" ry="5"/>
-          <ellipse cx="151" cy="116" rx="10" ry="5"/>
+      <svg class="drawing" viewBox="0 0 260 180" aria-hidden="true">
+        <g stroke="#30264e" stroke-width="5" stroke-linecap="round"
+           stroke-linejoin="round">
+          <path d="M30 166 Q38 123 85 123 Q132 123 141 166Z" fill="#92dfcb"/>
+          <circle cx="85" cy="79" r="48" fill="#ffdcab"/>
+          <path d="M37 72 Q46 21 86 30 Q127 28 133 68 Q99 66 85 46 Q69 66 37 72Z"
+                fill="#694a64"/>
+          <path d="M57 80 Q65 70 73 80 M96 80 Q104 70 112 80" fill="none"/>
+          <path d="M69 96 Q86 104 102 96 Q87 122 69 96Z" fill="#f58ca1"/>
+          <path d="M161 32 Q233 13 246 53 Q253 88 197 88 L161 106 L168 83
+                   Q139 72 148 49 Q152 37 161 32Z" fill="#fff1a0"/>
+          <path d="M168 57 Q181 46 194 57 T222 57" fill="none"/>
         </g>
       </svg>
 
       <p>抑揚をつけて、語尾までハキハキ届けよう！</p>
-      <p class="note">マイクの音は端末内で分析します。録音の保存や送信はしません。</p>
+      <p class="note">
+        マイクの音は端末内で分析します。録音の保存や送信はしません。
+      </p>
       <button id="start" type="button">スタート</button>
     </section>
 
-    <section id="game" class="screen" aria-label="チャレンジ" hidden>
-      <p id="progress" class="eyebrow">全６問</p>
+    <section id="game" class="screen game" aria-label="チャレンジ" hidden>
+      <header id="stage" class="stage">
+        <p id="progress" class="eyebrow"></p>
+        <div class="stage-message" aria-live="polite" aria-atomic="true">
+          <p id="stage-title" class="stage-title"></p>
+          <p id="stage-hint" class="stage-hint"></p>
+        </div>
+      </header>
 
-      <div class="game-grid">
-        <article class="card prompt-card">
-          <div id="prompt-content" hidden>
-            <p class="eyebrow">お題</p>
-            <h2 id="prompt" tabindex="-1"></h2>
-          </div>
-        </article>
+      <div class="prompt-card">
+        <div id="prompt-content" hidden>
+          <p class="eyebrow">お題</p>
+          <h2 id="prompt" tabindex="-1"></h2>
+        </div>
 
-        <article class="card meter-card">
-          <p id="meter-label" class="eyebrow">マイク入力の目安（点数ではありません）</p>
-          <progress id="meter" max="100" value="0"
-                    aria-labelledby="meter-label"></progress>
-          <p id="live" class="live" aria-hidden="true">0%</p>
+        <footer id="controls" class="controls" hidden>
           <p id="status" role="status"></p>
-          <p id="grade" class="grade" role="status"></p>
-        </article>
-      </div>
-
-      <div id="stage" class="stage-banner" aria-live="polite" aria-atomic="true">
-        <p id="stage-title" class="stage-title"></p>
-        <p id="stage-hint" class="stage-hint"></p>
+          <button id="next" type="button">次のお題へ</button>
+        </footer>
       </div>
     </section>
 
-    <section id="results" class="screen centered" aria-labelledby="results-title" hidden>
-      <p class="eyebrow">６問クリア！</p>
+    <section id="results" class="screen centered"
+             aria-labelledby="results-title" hidden>
+      <p class="eyebrow">チャレンジ終了！</p>
       <h2 id="results-title" tabindex="-1">チャレンジ結果</h2>
       <p id="total" class="total"></p>
       <p class="note">
-        点数は声の変化を使った練習用の目安です。
-        発音の正しさや、話し手の気持ちを判定するものではありません。
+        点数は、声の抑揚や語尾の変化を使った練習用の目安です。
+        発音の明瞭さや、場面に合った伝え方は聞き手と確認しましょう。
       </p>
       <ol id="score-list"></ol>
       <button id="retry" type="button">もう一度チャレンジ</button>
