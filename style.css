@@ -8,35 +8,39 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; }
+h1, h2, p { margin: 0; }
 
 .app {
-  width: min(100%, 1060px);
+  width: min(100%, 1080px);
   margin: auto;
-  padding: clamp(16px, 4vw, 44px);
+  padding: clamp(14px, 4vw, 42px);
 }
 
 .screen {
-  min-height: calc(100svh - clamp(32px, 8vw, 88px));
-  padding: clamp(18px, 4vw, 44px);
+  min-height: calc(100svh - clamp(28px, 8vw, 84px));
+  padding: clamp(18px, 4vw, 40px);
   border: 2px solid #e4d8ff;
-  border-radius: 32px;
-  background: #fff;
+  border-radius: 30px;
+  background: white;
   box-shadow: 0 8px 0 #e9ddff;
 }
 
-.home, .results {
+.centered {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+  gap: 12px;
 }
 
-h1, h2, p { margin: 0; }
-h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); line-height: 1.12; }
+h1 { font-size: clamp(2.2rem, 7vw, 4.3rem); line-height: 1.12; }
 h2 { font-size: clamp(1.55rem, 4vw, 2.8rem); line-height: 1.45; }
-.eyebrow, .label { color: #6240a8; font-weight: 800; }
-.eyebrow { margin-bottom: 14px; }
-.drawing { width: min(280px, 70vw); margin: 12px auto; }
+.eyebrow { color: #6240a8; font-weight: 800; }
+.drawing { width: min(240px, 65vw); }
+.note { color: #55506d; font-size: .9rem; line-height: 1.5; }
+.centered .note { max-width: 38rem; }
+.recognition-option { display: flex; align-items: center; gap: 8px; }
+.recognition-option input { width: 20px; height: 20px; accent-color: #6440c3; }
 
 button {
   min-height: 56px;
@@ -44,9 +48,9 @@ button {
   border: 0;
   border-radius: 999px;
   background: #6440c3;
-  color: #fff;
+  color: white;
   font: inherit;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 800;
   cursor: pointer;
   touch-action: manipulation;
@@ -56,18 +60,15 @@ button:active { transform: translateY(2px); }
 button:disabled { opacity: .55; cursor: wait; }
 button:focus-visible { outline: 3px solid #29234e; outline-offset: 4px; }
 #start, #retry { margin-top: auto; }
-.home > p:last-of-type, .score-list { margin-bottom: 22px; }
 
 .game-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+  margin-top: 16px;
 }
 
-.card {
-  padding: clamp(16px, 3vw, 30px);
-  border-radius: 24px;
-}
+.card { padding: clamp(16px, 3vw, 30px); border-radius: 24px; }
 .prompt-card { background: #fff1bf; }
 .prompt-card h2 { margin-top: 14px; overflow-wrap: anywhere; }
 .meter-card { background: #e7f8f1; text-align: center; }
@@ -81,26 +82,26 @@ progress {
   overflow: hidden;
   border: 0;
   border-radius: 999px;
-  background: #fff;
+  background: white;
 }
-progress::-webkit-progress-bar { background: #fff; }
+progress::-webkit-progress-bar { background: white; }
 progress::-webkit-progress-value {
   background: linear-gradient(90deg, #35a789, #7450d4);
   border-radius: 999px;
 }
 progress::-moz-progress-bar { background: #6440c3; }
 
-.live-score, .total { font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 900; }
-#status { min-height: 3em; margin-top: 8px; }
-.grade { min-height: 1.5em; font-size: 1.65rem; font-weight: 900; color: #773384; }
-.secondary { margin-top: 8px; }
+.live, .total { font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 900; }
+#status { min-height: 2.8em; margin-top: 8px; }
+.grade { min-height: 1.5em; color: #773384; font-size: 1.65rem; font-weight: 900; }
+#mode { margin-top: 8px; }
 .blink { animation: blink .5s ease-in-out 4; }
-@keyframes blink { 50% { opacity: .25; } }
+@keyframes blink { 50% { opacity: .35; } }
 
-.score-list { width: min(100%, 740px); padding-left: 2em; text-align: left; }
-.score-list li { padding: 9px 4px; border-bottom: 1px solid #e4d8ff; }
-.score-list strong { display: block; color: #6240a8; }
-.error { margin-top: 18px; color: #92294b; font-weight: 700; }
+#score-list { width: min(100%, 740px); padding-left: 2em; text-align: left; }
+#score-list li { padding: 9px 4px; border-bottom: 1px solid #e4d8ff; }
+#score-list strong { display: block; color: #6240a8; }
+#error { margin-top: 18px; color: #92294b; font-weight: 700; }
 
 #confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
 .piece {
